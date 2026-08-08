@@ -4,13 +4,13 @@ GA — Práctica en clase - Trazado del flujo completo de una petición MVC.
 1. En el panel Frames del depurador, cuando la ejecución está dentro del JwtAuthFilter, aparecen clases de Spring y Tomcat encima de la suya. ¿Qué representa esa pila de llamadas? ¿En qué orden se ejecutaron esas clases?
 La pila de llamadas (Frames) representa la secuencia de métodos que se ejecutaron hasta llegar al punto actual del programa. Permite observar el recorrido que siguió la solicitud HTTP desde que ingresó al servidor.
 El orden de ejecución es el siguiente:
-1.	El cliente (Angular o Postman) envía la solicitud HTTP. 
-2.	Tomcat recibe la conexión y crea el objeto HttpServletRequest. 
-3.	DispatcherServlet recibe la solicitud. 
-4.	Se ejecuta la cadena de filtros de Spring Security. 
-5.	JwtAuthFilter intercepta la petición, extrae y valida el token JWT. 
-6.	Si el token es válido, la solicitud continúa hacia el HandlerMapping. 
-7.	Finalmente se invoca el método del controlador correspondiente. 
+ El cliente (Angular o Postman) envía la solicitud HTTP. 
+ Tomcat recibe la conexión y crea el objeto HttpServletRequest. 
+ DispatcherServlet recibe la solicitud. 
+ Se ejecuta la cadena de filtros de Spring Security. 
+ JwtAuthFilter intercepta la petición, extrae y valida el token JWT. 
+ Si el token es válido, la solicitud continúa hacia el HandlerMapping. 
+ Finalmente se invoca el método del controlador correspondiente. 
 Las clases que aparecen encima de JwtAuthFilter, como ApplicationFilterChain, StandardWrapperValve y otras de Tomcat y Spring, representan los componentes internos que procesan la solicitud antes de llegar al código del proyecto.
 
 2. Cuando el depurador entra en el servicio, encima del método del servicio aparecen clases como TransactionInterceptor y CglibAopProxy. ¿Qué está haciendo Spring en ese momento? ¿Por qué es importante que esas clases se ejecuten antes del método del servicio?
