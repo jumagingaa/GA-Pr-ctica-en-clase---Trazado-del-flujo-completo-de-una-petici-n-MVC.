@@ -1,6 +1,22 @@
 # GA-Pr-ctica-en-clase---Trazado-del-flujo-completo-de-una-petici-n-MVC.
 GA — Práctica en clase - Trazado del flujo completo de una petición MVC.
 
+## Tabla de trazado de flujo — PFC: Sistema de Simulación del Comportamiento Vial con IA
+
+| # | Componente | Clase Java (nombre exacto) | Método (nombre exacto) | Paquete |
+|---|------------|----------------------------|------------------------|----------|
+| 1 | Cliente Angular | EscenarioService | listarEscenarios() | frontend/src/app/services |
+| 2 | Tomcat embebido | Gestionado por Spring Boot | Automático | Spring interno |
+| 3 | DispatcherServlet | DispatcherServlet | doDispatch() | Spring interno |
+| 4 | Filtro JWT | JwtAuthFilter | doFilterInternal() | security |
+| 5 | HandlerMapping | RequestMappingHandlerMapping | getHandler() | Spring interno |
+| 6 | Controlador | EscenarioController | listarEscenarios() | controller |
+| 7 | Servicio | EscenarioService | listarEscenarios() | service |
+| 8 | Repositorio | EscenarioRepository | findAll() | repository |
+| 9 | Serialización JSON | MappingJackson2HttpMessageConverter | write() | Spring interno |
+
+
+
 # Respuestas a las preguntas de análisis
 
 ## 1. En el panel Frames del depurador, cuando la ejecución está dentro del `JwtAuthFilter`, aparecen clases de Spring y Tomcat encima de la suya. ¿Qué representa esa pila de llamadas? ¿En qué orden se ejecutaron esas clases?
